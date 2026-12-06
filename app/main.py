@@ -1,6 +1,6 @@
-"""Главное приложение FastAPI для лендинга «Рядом» v1."""
+"""Главное приложение FastAPI для лендинга «Рядом» v1+v2."""
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request, Form, Depends
+from fastapi import FastAPI, Request, Form, Depends, HTTPException, status, Response
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
@@ -8,9 +8,13 @@ from pathlib import Path
 from pydantic import ValidationError
 
 from app.database import init_db, get_db
-from app.models import Application
-from app.schemas import ApplicationCreate, ApplicationRead
-
+from app.models import Application, User
+from app.schemas import ApplicationCreate, ApplicationRead, UserRead
+from app.auth import (
+    get_current_user, require_auth, require_parent, require_staff,
+    authenticate_user, login_user, logout_user,
+    get_current_user as get_current_user_opt,
+)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = BASE_DIR / "app" / "templates"
@@ -19,26 +23,50 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Инициализация БД при старте."""
+    """Инициализация БД при старте + сидирование тестовых аккаунтов."""
     init_db()
+    # Сидирование тестовых аккаунтов
+    from app.database import SessionLocal
+    from app.auth import hash_password
+    db = SessionLocal()
+    try:
+        # Родитель
+        if not db.query(User).filter(User.email == "parent@ryadom.local").first():
+            parent = User(
+                email="parent@ryadom.local",
+                hashed_password="$2b$12$FuvKD4c2sSBTJRL3vTCigOQEWsdkIhBKYRzMwavx3FyDPwsRoFqoy",  # Uchebny-roditel
+                role="parent",
+            )
+            db.add(parent)
+        # Сотрудник
+        if not db.query(User).filter(User.email == "team@ryadom.local").first():
+            staff = User(
+                email="team@ryadom.local",
+                hashed_password="$2b$12$HPV6WZ8.oP44KWz.zBd2zuzvGj1oxHfEgi48RNJU.LfjI0mV24t.O",  # Uchebny-sotrudnik
+                role="staff",
+            )
+            db.add(staff)
+        db.commit()
+    finally:
+        db.close()
     yield
 
 
-app = FastAPI(title="Рядом — Лендинг v1", lifespan=lifespan)
+app = FastAPI(title="Рядом — Лендинг v2", lifespan=lifespan)
 
 
-# --- Страницы ---
+# === Страницы (публичные) ===
 
 @app.get("/", response_class=HTMLResponse)
-async def landing(request: Request):
+async def landing(request: Request, user: User = Depends(get_current_user)):
     """Первый экран с обещанием и кнопкой перехода к форме."""
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse("index.html", {"request": request, "user": user})
 
 
 @app.get("/apply", response_class=HTMLResponse)
-async def apply_form(request: Request):
+async def apply_form(request: Request, user: User = Depends(get_current_user)):
     """Форма заявки."""
-    return templates.TemplateResponse("apply.html", {"request": request})
+    return templates.TemplateResponse("apply.html", {"request": request, "user": user})
 
 
 @app.post("/apply")
@@ -50,12 +78,12 @@ async def submit_application(
     contact_method: str = Form(default=""),
     contact_value: str = Form(default=""),
     db: Session = Depends(get_db),
+    user: User = Depends(get_current_user_opt),  # может быть None
 ):
     """Приём данных формы, валидация через Pydantic, сохранение в БД, редирект на /thanks.
     Все поля формы опциональны в Form() — валидация полностью в Pydantic.
-    При ошибке возвращаем HTML с русскими сообщениями об ошибках.
+    Если пользователь авторизован — owner_id = user.id, иначе NULL.
     """
-    # Формируем данные для валидации
     form_data = {
         "child_age": child_age.strip(),
         "district_or_school": district_or_school.strip(),
@@ -64,19 +92,14 @@ async def submit_application(
         "contact_value": contact_value.strip(),
     }
 
-    # Валидация через Pydantic (аналог Zod)
     try:
         data = ApplicationCreate(**form_data)
     except ValidationError as e:
-        # Формируем понятные русские сообщения об ошибках
         errors = []
         for err in e.errors():
             loc = err["loc"][-1] if err["loc"] else "field"
             msg = err["msg"]
-            # Переводим типовые сообщения на русский
-            if "greater than or equal to 4" in msg:
-                msg = "Возраст должен быть от 4 до 12"
-            elif "less than or equal to 12" in msg:
+            if "greater than or equal to 4" in msg or "less than or equal to 12" in msg:
                 msg = "Возраст должен быть от 4 до 12"
             elif "Field required" in msg or "Input should be" in msg:
                 msg = "Это поле обязательно"
@@ -87,40 +110,117 @@ async def submit_application(
             errors.append(f"{loc}: {msg}")
         error_msg = "; ".join(errors)
 
-        # Возвращаем форму с ошибкой и сохранёнными данными
         return templates.TemplateResponse(
             "apply.html",
-            {"request": request, "error": error_msg, "form_data": form_data},
+            {"request": request, "error": error_msg, "form_data": form_data, "user": None},
             status_code=400,
         )
 
-    # Сохранение в БД
+    # Определяем владельца
+    owner_id = user.id if user else None
+
     app_record = Application(
         child_age=data.child_age,
         district_or_school=data.district_or_school,
         preferred_time=data.preferred_time,
         contact_method=data.contact_method,
         contact_value=data.contact_value,
+        owner_id=owner_id,
     )
     db.add(app_record)
     db.commit()
     db.refresh(app_record)
 
-    # Редирект на страницу подтверждения
     return RedirectResponse(url="/thanks", status_code=303)
 
 
 @app.get("/thanks", response_class=HTMLResponse)
-async def thanks_page(request: Request):
+async def thanks_page(request: Request, user: User = Depends(get_current_user)):
     """Экран подтверждения после успешной отправки."""
-    return templates.TemplateResponse("thanks.html", {"request": request})
+    return templates.TemplateResponse("thanks.html", {"request": request, "user": user})
 
 
-# --- Админский эндпоинт (для проверки) ---
+# === Авторизация ===
+
+@app.get("/login", response_class=HTMLResponse)
+async def login_page(request: Request, user: User = Depends(get_current_user)):
+    """Форма входа. Если уже авторизован — редирект по роли."""
+    if user:
+        return RedirectResponse(url="/my-applications" if user.role == "parent" else "/admin/applications")
+    return templates.TemplateResponse("login.html", {"request": request, "user": None})
+
+
+@app.post("/login")
+async def login(
+    response: Response,
+    email: str = Form(...),
+    password: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    """Вход через Better Auth (email + пароль). Устанавливает cookie сессии."""
+    user = db.query(User).filter(User.email == email).first()
+    if not user or not user.is_active:
+        return templates.TemplateResponse(
+            "login.html",
+            {"request": Request(scope={"type": "http"}), "error": "Неверный email или пароль", "user": None},
+            status_code=400,
+        )
+
+    # Проверка пароля
+    from app.auth import verify_password
+    if not verify_password(password, user.hashed_password):
+        return templates.TemplateResponse(
+            "login.html",
+            {"request": Request(scope={"type": "http"}), "error": "Неверный email или пароль", "user": None},
+            status_code=400,
+        )
+
+    # Создаём токен и ставим cookie
+    from app.auth import create_access_token, set_session_cookie
+    token = create_access_token({"sub": user.id, "role": user.role.value, "email": user.email})
+    from app.models import UserRole
+    response = RedirectResponse(
+        url="/my-applications" if user.role == UserRole.PARENT else "/admin/applications",
+        status_code=303,
+    )
+    from app.auth import set_session_cookie
+    set_session_cookie(response, token)
+    return response
+
+
+@app.post("/logout")
+async def logout(response: Response):
+    """Выход — удаление cookie сессии."""
+    from app.auth import clear_session_cookie
+    response = RedirectResponse(url="/", status_code=303)
+    from app.auth import clear_session_cookie
+    clear_session_cookie(response)
+    return response
+
+
+# === Защищённые эндпоинты (RBAC) ===
+
+@app.get("/my-applications", response_class=HTMLResponse)
+async def my_applications(
+    request: Request,
+    user: User = Depends(require_parent),  # требует роль parent
+    db: Session = Depends(get_db),
+):
+    """Список своих заявок (только для родителей)."""
+
+    apps = db.query(Application).filter(Application.owner_id == user.id).order_by(Application.created_at.desc()).all()
+    return templates.TemplateResponse(
+        "my_applications.html",
+        {"request": request, "user": user, "applications": apps},
+    )
+
 
 @app.get("/admin/applications", response_class=JSONResponse)
-async def list_applications(db: Session = Depends(get_db)):
-    """Список всех заявок (JSON) — для проверки менеджером."""
+async def admin_applications(
+    user: User = Depends(require_staff),  # требует роль staff
+    db: Session = Depends(get_db),
+):
+    """Список всех заявок (только для сотрудников)."""
     apps = db.query(Application).order_by(Application.created_at.desc()).all()
     return [
         ApplicationRead(
@@ -131,12 +231,13 @@ async def list_applications(db: Session = Depends(get_db)):
             preferred_time=a.preferred_time,
             contact_method=a.contact_method,
             contact_value=a.contact_value,
+            owner_id=a.owner_id,
         ).model_dump()
         for a in apps
     ]
 
 
-# --- Health check ---
+# === Health check ===
 
 @app.get("/health")
 async def health_check():

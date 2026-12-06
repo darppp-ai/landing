@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Все заявки (админ) — Рядом{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Все входящие заявки</h2>
+    <p class="muted" style="margin-bottom:24px;">Показаны все заявки от всех пользователей. Роль: сотрудник.</p>
+
+    {% if applications %}
+    <div style="overflow-x:auto;">
+        <table style="width:100%; border-collapse:collapse; font-size:14px;">
+            <thead>
+                <tr style="text-align:left; border-bottom:2px solid #e5e7eb;">
+                    <th style="padding:12px;">ID</th>
+                    <th style="padding:12px;">Дата</th>
+                    <th style="padding:12px;">Возраст</th>
+                    <th style="padding:12px;">Район / Школа</th>
+                    <th style="padding:12px;">Время</th>
+                    <th style="padding:12px;">Способ связи</th>
+                    <th style="padding:12px;">Контакт</th>
+                    <th style="padding:12px;">Владелец</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for app in applications %}
+                <tr style="border-bottom:1px solid #f3f4f6;">
+                    <td style="padding:12px;">{{ app.id }}</td>
+                    <td style="padding:12px;">{{ app.created_at.strftime('%Y-%m-%d') }}</td>
+                    <td style="padding:12px;">{{ app.child_age }} лет</td>
+                    <td style="padding:12px;">{{ app.district_or_school }}</td>
+                    <td style="padding:12px;">{{ app.preferred_time }}</td>
+                    <td style="padding:12px;">{{ app.contact_method }}</td>
+                    <td style="padding:12px;">{{ app.contact_value }}</td>
+                    <td style="padding:12px;">
+                        {% if app.owner_id %}
+                            Владелец #{{ app.owner_id }}
+                        {% else %}
+                            <span class="muted">Анонимно</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div style="text-align:center; padding:40px; color:#6b7280;">
+        <p style="font-size:16px;">Заявок пока нет</p>
+    </div>
+    {% endif %}
+</div>
+<div class="footer">
+    <a href="/" style="color:#2563eb; text-decoration:none;">← На главную</a>
+</div>
+{% endblock %}
