@@ -198,6 +198,80 @@ async def logout(response: Response):
     return response
 
 
+# === Регистрация ===
+
+@app.get("/register", response_class=HTMLResponse)
+async def register_page(request: Request, user: User = Depends(get_current_user)):
+    """Форма регистрации. Если уже авторизован — редирект по роли."""
+    if user:
+        return RedirectResponse(url="/my-applications" if user.role == "parent" else "/admin/applications")
+    return templates.TemplateResponse("register.html", {"request": request, "user": None, "form_data": None, "error": None})
+
+
+@app.post("/register")
+async def register(
+    response: Response,
+    email: str = Form(...),
+    password: str = Form(...),
+    password_confirm: str = Form(...),
+    role: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    """Регистрация нового пользователя."""
+    # Валидация
+    errors = []
+    
+    if not email or "@" not in email:
+        errors.append("email: Некорректный email")
+    
+    if len(password) < 6:
+        errors.append("password: Пароль должен быть не короче 6 символов")
+    
+    if password != password_confirm:
+        errors.append("password_confirm: Пароли не совпадают")
+    
+    if role not in ["parent", "staff"]:
+        errors.append("role: Некорректная роль")
+    
+    # Проверка уникальности email
+    existing = db.query(User).filter(User.email == email).first()
+    if existing:
+        errors.append("email: Этот email уже зарегистрирован")
+    
+    if errors:
+        error_msg = "; ".join(errors)
+        form_data = {"email": email, "role": role}
+        return templates.TemplateResponse(
+            "register.html",
+            {"request": Request(scope={"type": "http"}), "error": error_msg, "form_data": form_data, "user": None},
+            status_code=400,
+        )
+    
+    # Создаём пользователя
+    from app.auth import hash_password
+    hashed = hash_password(password)
+    user = User(
+        email=email,
+        hashed_password=hashed,
+        role=role,
+        is_active=True,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    
+    # Логиним сразу после регистрации
+    from app.auth import create_access_token, set_session_cookie
+    token = create_access_token({"sub": user.id, "role": user.role.value, "email": user.email})
+    response = RedirectResponse(
+        url="/my-applications" if user.role == "parent" else "/admin/applications",
+        status_code=303,
+    )
+    from app.auth import set_session_cookie
+    set_session_cookie(response, token)
+    return response
+
+
 # === Защищённые эндпоинты (RBAC) ===
 
 @app.get("/my-applications", response_class=HTMLResponse)

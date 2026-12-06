@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Рядом{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 480px; margin: 40px auto;">
+    <div class="register-header">
+        <div class="register-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 6L9 17l-5-5"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+        </div>
+        <h1>Создать аккаунт</h1>
+        <p class="register-subtitle">Сохраняйте свои заявки, получайте подборки и управляйте ими в личном кабинете</p>
+    </div>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/register" id="register-form" novalidate>
+        <div class="form-group">
+            <label for="email">Email <span style="color:#dc2626">*</span></label>
+            <input type="email" id="email" name="email" required
+                   placeholder="parent@ryadom.local" autocomplete="email"
+                   value="{{ form_data.email if form_data else '' }}">
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Пароль <span style="color:#dc2626">*</span></label>
+            <input type="password" id="password" name="password" required
+                   placeholder="Минимум 6 символов" autocomplete="new-password"
+                   minlength="6">
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="password_confirm">Подтвердите пароль <span style="color:#dc2626">*</span></label>
+            <input type="password" id="password_confirm" name="password_confirm" required
+                   placeholder="Повторите пароль" autocomplete="new-password"
+                   minlength="6">
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="role" style="display:block; margin-bottom:6px; font-weight:500;">Кто вы? <span style="color:#dc2626">*</span></label>
+            <div class="role-options">
+                <label class="role-option">
+                    <input type="radio" name="role" value="parent" required {% if form_data and form_data.role == 'parent' %}checked{% endif %}>
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="role-info">
+                            <strong>Родитель</strong>
+                            <span>Ищу кружки для ребёнка, хочу видеть свои заявки</span>
+                        </div>
+                    </div>
+                </label>
+                <label class="role-option">
+                    <input type="radio" name="role" value="staff" {% if form_data and form_data.role == 'staff' %}checked{% endif %}>
+                    <div class="role-card">
+                        <div class="role-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                            </svg>
+                        </div>
+                        <div class="role-info">
+                            <strong>Сотрудник «Рядом»</strong>
+                            <span>Помогаю родителям находить кружки, вижу все заявки</span>
+                        </div>
+                    </div>
+                </label>
+            </div>
+
+            {% if error %}
+            <div class="error-msg">{{ error }}</div>
+            {% endif %}
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 8px;">
+                <span class="btn-text">Зарегистрироваться</span>
+                <span class="btn-loader" style="display:none;">
+                    <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+                        <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </button>
+        </form>
+
+    <div class="register-footer">
+        <p>Уже есть аккаунт? <a href="/login" class="link">Войти</a></p>
+        <p class="muted" style="font-size:12px; margin-top:12px;">
+            Нажимая «Зарегистрироваться», вы соглашаетесь с <a href="#" class="link">условиями использования</a> и <a href="#" class="link">политикой конфиденциальности</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_styles %}
+<style>
+.register-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+.register-logo {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+.register-logo svg {
+    width: 28px;
+    height: 28px;
+}
+.register-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    text-align: center;
+}
+.register-subtitle {
+    color: #6b7280;
+    font-size: 15px;
+    text-align: center;
+    margin: 0;
+}
+
+.role-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.role-option {
+    cursor: pointer;
+}
+.role-option input[type="radio"] {
+    display: none;
+}
+.role-card {
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+    transition: all 0.2s;
+}
+.role-option input[type="radio"]:checked + .role-card {
+    border-color: #2563eb;
+    background: #eff6ff;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+.role-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2563eb;
+}
+.role-icon svg {
+    width: 24px;
+    height: 24px;
+}
+.role-info strong {
+    display: block;
+    font-size: 15px;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+.role-info span {
+    font-size: 13px;
+    color: #6b7280;
+}
+.role-option input[type="radio"]:checked + .role-card .role-info strong {
+    color: #2563eb;
+}
+
+.btn-loader .spinner {
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.register-footer {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+}
+.register-footer p {
+    margin: 0 0 8px;
+}
+.register-footer .link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+}
+.register-footer .link:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock %}
