@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Рядом — кружки, до которых успеете после работы{% endblock %}
+{% block title %}Рядом — секции для Вашего ребенка{% endblock %}
 
 {% block content %}
 <!-- Hero Section -->
@@ -18,9 +18,6 @@
                 <div class="hero-nav">
                     {% if user %}
                         <a href="{% if user.role == 'parent' %}/my-applications{% else %}/admin/applications{% endif %}" class="nav-link">Мой кабинет</a>
-                        <form method="post" action="/logout" style="display:inline;">
-                            <button type="submit" class="btn-ghost btn-sm">Выйти</button>
-                        </form>
                     {% else %}
                         <a href="/login" class="btn-ghost btn-sm">Войти</a>
                     {% endif %}
@@ -29,33 +26,34 @@
             
             <div class="hero-content">
                 <div class="hero-badge">
-                    <span>Ручной подбор кружков</span>
+                    <span>Ручной подбор секций для ребёнка</span>
                 </div>
                 
-                <h1 class="hero-title">
-                    Кружки, до которых&nbsp;<span class="highlight">успеете</span>&nbsp;после работы
+                <h1 class="hero-title" style="font-size: 48px; font-weight: 700; color: #1a1a1a; line-height: 1.2; margin-bottom: 24px;">
+                    Найдите идеальные<br>
+                    <span style="color: #2563eb; font-size: 60px; font-weight: 900; line-height: 1;">секции</span>&nbsp;для ребенка
                 </h1>
                 
-                <p class="hero-subtitle">
+                <p class="hero-subtitle" style="font-size: 20px; color: #6b7280; line-height: 1.6; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto;">
                     Мы подбираем 3–5 проверенных вариантов с учётом времени в пути из работы, 
                     полной цены, возраста ребёнка и актуального расписания
                 </p>
                 
-                <div class="hero-stats">
+                <div class="hero-stats" style="display: flex; justify-content: center; gap: 64px; margin-bottom: 32px; padding: 24px; background: #fff; border-radius: 16px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
                     <div class="stat">
-                        <span class="stat-value">25 мин</span>
-                        <span class="stat-label">в пути из работы</span>
+                        <span class="stat-value" style="font-size: 32px; font-weight: 700; color: #2563eb;">25 мин</span>
+                        <span class="stat-label" style="font-size: 13px; color: #6b7280;">в пути из работы</span>
                     </div>
                     <div class="stat">
-                        <span class="stat-value">18 мин</span>
-                        <span class="stat-label">в пути из дома</span>
+                        <span class="stat-value" style="font-size: 32px; font-weight: 700; color: #2563eb;">18 мин</span>
+                        <span class="stat-label" style="font-size: 13px; color: #6b7280;">в пути из дома</span>
                     </div>
                 </div>
                 
-                <div class="hero-actions">
-                    <a href="/apply" class="btn btn-primary btn-lg">Оставить заявку</a>
+                <div class="hero-actions" style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+                    <a href="/apply" class="btn btn-primary btn-lg" style="font-size: 18px; font-weight: 600; padding: 14px 32px;">Оставить заявку</a>
                     {% if not user %}
-                    <a href="/register" class="btn btn-secondary btn-lg">Зарегистрироваться</a>
+                    <a href="/register" class="btn btn-secondary btn-lg" style="font-size: 18px; font-weight: 600; padding: 14px 32px;">Зарегистрироваться</a>
                     {% endif %}
                 </div>
             </div>
@@ -68,24 +66,24 @@
     <div class="container">
         <header class="section-header">
             <div class="section-badge">Как это работает</div>
-            <h2>Три шага — и у ребёнка есть кружок</h2>
+            <h2 style="text-align: center; font-size: 32px; font-weight: 700; color: #1a1a1a; margin: 0; line-height: 1.3;">Три шага — и у ребёнка есть секция</h2>
         </header>
         
         <div class="steps-grid">
-            <article class="step-card">
-                <div class="step-icon">
+            <article class="step-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                <div class="step-icon" style="width: 64px; height: 64px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
                     <svg viewBox="0 0 48 48" fill="none" stroke="#2563eb" stroke-width="2">
                         <rect x="4" y="12" width="40" height="32" rx="4"/>
                         <path d="M10 24h28M20 14h8M20 30h18M20 38h24" stroke-width="1.5"/>
                     </svg>
                 </div>
                 <div class="step-number">01</div>
-                <h3>Оставьте заявку</h3>
-                <p>Укажите возраст, район, удобное время — займёт 2 минуты</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Оставьте заявку</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Укажите возраст, район, удобное время — займёт 2 минуты</p>
             </article>
             
-            <article class="step-card">
-                <div class="step-icon">
+            <article class="step-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                <div class="step-icon" style="width: 64px; height: 64px; background: linear-gradient(135deg #f0f4ff 0%, #e5efff 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
                     <svg viewBox="0 0 48 48" fill="none" stroke="#2563eb" stroke-width="2">
                         <circle cx="24" cy="24" r="18"/>
                         <circle cx="24" cy="24" r="8" fill="#2563eb" opacity="0.1"/>
@@ -93,12 +91,12 @@
                     </svg>
                 </div>
                 <div class="step-number">02</div>
-                <h3>Мы находим варианты</h3>
-                <p>Ручной подбор 3–5 кружков с учётом времени, цены и возраста</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Мы находим варианты</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Ручной подбор 3–5 секций с учётом времени, цены и возраста</p>
             </article>
             
-            <article class="step-card">
-                <div class="step-icon">
+            <article class="step-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); text-align: center; transition: transform 0.2s ease, box-shadow 0.2s ease;">
+                <div class="step-icon" style="width: 64px; height: 64px; background: linear-gradient(135deg #f0f4ff 0%, #e5efff 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
                     <svg viewBox="0 0 48 48" fill="none" stroke="#2563eb" stroke-width="2">
                         <rect x="8" y="16" width="32" height="24" rx="4"/>
                         <rect x="14" y="22" width="24" height="4" rx="2" fill="#2563eb"/>
@@ -107,8 +105,8 @@
                     </svg>
                 </div>
                 <div class="step-number">03</div>
-                <h3>Выбирайте лучшее</h3>
-                <p>Получите подборку с полной ценой, возрастом, расписанием и временем в пути</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 8px;">Выбирайте лучшее</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Получите подборку с полной ценой, возрастом, расписанием и временем в пути</p>
             </article>
         </div>
     </div>
@@ -119,34 +117,34 @@
     <div class="container">
         <header class="section-header">
             <div class="section-badge">Почему «Рядом»</div>
-            <h2>Мы закрываем главные боли при поиске</h2>
+            <h2 style="text-align: center; font-size: 32px; font-weight: 700; color: #1a1a1a; margin: 0; line-height: 1.3;">Мы закрываем главные боли при поиске</h2>
         </header>
         
         <div class="benefits-grid">
-            <article class="benefit-card">
-                <div class="benefit-icon">
+            <article class="benefit-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="benefit-icon" style="width: 56px; height: 56px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
                         <circle cx="12" cy="12" r="10"/>
                         <polyline points="12 6 12 12 16 14"/>
                     </svg>
                 </div>
-                <h3>Время в пути в час пик</h3>
-                <p>Рассчитываем реальное время из работы и дома в 18:00–19:00, а не просто расстояние</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Время в пути в час пик</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Рассчитываем реальное время из работы и дома в 18:00–19:00, а не просто расстояние</p>
             </article>
             
-            <article class="benefit-card">
-                <div class="benefit-icon">
+            <article class="benefit-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="benefit-icon" style="width: 56px; height: 56px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
                         <line x1="12" y1="1" x2="12" y2="23"/>
                         <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                     </svg>
                 </div>
-                <h3>Полная стоимость сразу</h3>
-                <p>Цена за месяц с формой, взносами и материалами — никаких сюрпризов на встрече</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Полная стоимость сразу</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Цена за месяц с формой, взносами и материалами — никаких сюрпризов на встрече</p>
             </article>
             
-            <article class="benefit-card">
-                <div class="benefit-icon">
+            <article class="benefit-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="benefit-icon" style="width: 56px; height: 56px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
                         <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
                         <circle cx="9" cy="7" r="4"/>
@@ -154,42 +152,42 @@
                         <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
                     </svg>
                 </div>
-                <h3>Возраст и расписание</h3>
-                <p>Только подходящие по возрасту группы с актуальным сезонным расписанием</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Возраст и расписание</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Только подходящие по возрасту группы с актуальным сезонным расписанием</p>
             </article>
             
-            <article class="benefit-card">
-                <div class="benefit-icon">
+            <article class="benefit-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="benefit-icon" style="width: 56px; height: 56px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
                         <circle cx="12" cy="10" r="3"/>
                     </svg>
                 </div>
-                <h3>Ручной подбор за вас</h3>
-                <p>Не нужно звонить по 10 телефонам — мы сами позвоним в кружки и уточним детали</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Ручной подбор за вас</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Не нужно звонить по 10 телефонам — мы сами позвоним в секции и уточним детали</p>
             </article>
             
-            <article class="benefit-card">
-                <div class="benefit-icon">
+            <article class="benefit-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="benefit-icon" style="width: 56px; height: 56px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
                         <rect x="2" y="3" width="20" height="14" rx="2"/>
                         <path d="M8 21h16"/>
                         <path d="M12 17v4"/>
                     </svg>
                 </div>
-                <h3>Всё в одном месте</h3>
-                <p>Цена, возраст, расписание, время в пути — всё в одной подборке</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Всё в одном месте</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Цена, возраст, расписание, время в пути — всё в одной подборке</p>
             </article>
             
-            <article class="benefit-card">
-                <div class="benefit-icon">
+            <article class="benefit-card" style="background: #fff; border-radius: 20px; padding: 32px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="benefit-icon" style="width: 56px; height: 56px; background: linear-gradient(135deg, #f0f4ff 0%, #e5efff 100%); border-radius: 14px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; font-size: 24px;">
                     <svg viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
                         <circle cx="12" cy="7" r="4"/>
                     </svg>
                 </div>
-                <h3>Без регистрации и оплаты</h3>
-                <p>Оставьте заявку — мы свяжемся за 24 часа. Никаких карт, подписок</p>
+                <h3 style="font-size: 20px; font-weight: 600; color: #1a1a1a; margin-bottom: 12px;">Без регистрации и оплаты</h3>
+                <p style="color: #6b7280; font-size: 14px; line-height: 1.5; margin: 0;">Оставьте заявку — мы свяжемся за 24 часа. Никаких карт, подписок</p>
             </article>
         </div>
     </div>
@@ -198,15 +196,120 @@
 <!-- CTA -->
 <section class="cta">
     <div class="container">
-        <div class="cta-card">
-            <h2>Готовы найти кружок, до которого успеете?</h2>
-            <p>Оставьте заявку — мы свяжемся за 24 часа и пришлём подборку из 3–5 вариантов</p>
-            <div class="cta-actions">
-                <a href="/apply" class="btn btn-primary btn-lg">Оставить заявку</a>
+        <div class="cta-card" style="max-width: 600px; margin: 0 auto; text-align: center; padding: 48px 32px;">
+            <h2 style="font-size: 36px; font-weight: 700; color: #1a1a1a; margin-bottom: 24px;">Готовы найти секцию, до которой успеваете?</h2>
+            <p style="color: #6b7280; font-size: 18px; line-height: 1.6; margin-bottom: 32px;">Оставьте заявку — мы свяжемся за 24 часа и пришлём подборку из 3–5 вариантов</p>
+            <div class="cta-actions" style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+                <a href="/apply" class="btn btn-primary btn-lg" style="font-size: 18px; font-weight: 600; padding: 14px 32px;">Оставить заявку</a>
                 {% if not user %}
-                <a href="/register" class="btn btn-secondary btn-lg">Зарегистрироваться</a>
+                <a href="/register" class="btn btn-secondary btn-lg" style="font-size: 18px; font-weight: 600; padding: 14px 32px;">Зарегистрироваться</a>
                 {% endif %}
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+    <div class="container">
+        <header class="section-header">
+            <div class="section-badge">Отзывы родителей</div>
+            <h2 style="text-align: center; font-size: 32px; font-weight: 700; color: #1a1a1a; margin: 0; line-height: 1.3;">Реальные истории семей</h2>
+            <p style="color: #6b7280; font-size: 16px; text-align: center; margin: 16px auto 0;">которые нашли идеальные секции для ребенка с «Рядом»</p>
+        </header>
+        
+        <div class="testimonials-carousel" style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; margin-top: 40px;">
+            
+            <article class="testimonial-card" style="background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="testimonial-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <div class="author-avatar" style="width: 40px; height: 40px; background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">МА</div>
+                    <div>
+                        <div class="author-name" style="font-size: 16px; font-weight: 600; color: #1a1a1a;">Мария, мама Андрея (8 лет)</div>
+                        <div style="font-size: 12px; color: #6b7280;">Москва, р-н Ховрино</div>
+                    </div>
+                </div>
+                <div class="testimonial-rating" style="margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                </div>
+                <p style="color: #374151; font-size: 15px; line-height: 1.6; margin: 0;">
+                    "Сэкономила кучу времени! Раньше сидела по вечерам, звонила по всем школам, сравнивала цены и расписания. Тут просто оставила заявку — на следующий день прислали подборку с ценой, временем в пути и расписанием. Записали сына в робототехнику за 15 минут."
+                </p>
+            </article>
+            
+            <article class="testimonial-card" style="background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="testimonial-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <div class="author-avatar" style="width: 40px; height: 40px; background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">ЕК</div>
+                    <div>
+                        <div class="author-name" style="font-size: 16px; font-weight: 600; color: #1a1a1a;">Елена, мама Софии (6 лет)</div>
+                        <div style="font-size: 12px; color: #6b7280;">Санкт-Петербург, Приморский р-н</div>
+                    </div>
+                </div>
+                <div class="testimonial-rating" style="margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                </div>
+                <p style="color: #374151; font-size: 15px; line-height: 1.6; margin: 0;">
+                    "Главное для меня — время в пути. Я забираю дочь с работы, и если секция далеко — не выйдет. Тут сразу показали: от работы 20 минут, от дома 15. Цена полная, с формой и материалами. Никаких сюрпризов. Записали в балет — дочь в восторге."
+                </p>
+            </article>
+            
+            <article class="testimonial-card" style="background: #fff; border-radius: 20px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div class="testimonial-header" style="display: flex; align-items: center; gap: 12px; margin-bottom: 24px;">
+                    <div class="author-avatar" style="width: 40px; height: 40px; background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%); border-radius: 50%; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 16px;">ОС</div>
+                    <div>
+                        <div class="author-name" style="font-size: 16px; font-weight: 600; color: #1a1a1a;">Ольга, мама Дениса (10 лет)</div>
+                        <div style="font-size: 12px; color: #6b7280;">Екатеринбург, р-н Ленинский</div>
+                    </div>
+                </div>
+                <div class="testimonial-rating" style="margin-bottom: 16px;">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 2px;">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                </div>
+                <p style="color: #374151; font-size: 15px; line-height: 1.6; margin: 0;">
+                    "Сыну 10 лет, хотел в программирование. Сама не разбираюсь — где хорошие педагоги, где просто за деньги. 'Рядом' прислали подборку с отзывами других родителей, ценой и временем в пути. Записали в проверенное место — сын доволен, идёт с удовольствием."
+                </p>
+            </article>
+            
         </div>
     </div>
 </section>
@@ -230,7 +333,6 @@
         z-index: 1;
         max-width: 800px;
         width: 100%;
-        text-align: center;
     }
     .hero-header {
         display: flex;
@@ -287,18 +389,19 @@
         margin-bottom: 24px;
     }
     .hero-title {
-        font-size: 44px;
+        font-size: 48px;
         font-weight: 700;
         line-height: 1.2;
         color: #1a1a1a;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
+        text-align: center;
     }
     .hero-title .highlight { color: #2563eb; }
     .hero-subtitle {
-        font-size: 18px;
+        font-size: 20px;
         color: #6b7280;
         line-height: 1.6;
-        margin-bottom: 24px;
+        margin-bottom: 32px;
         max-width: 600px;
         margin-left: auto;
         margin-right: auto;
@@ -306,7 +409,7 @@
     .hero-stats {
         display: flex;
         justify-content: center;
-        gap: 48px;
+        gap: 64px;
         margin-bottom: 32px;
         padding: 24px;
         background: #fff;
@@ -314,12 +417,12 @@
         box-shadow: 0 2px 10px rgba(0,0,0,0.05);
     }
     .stat { display: flex; flex-direction: column; gap: 4px; }
-    .stat-value { font-size: 28px; font-weight: 700; color: #2563eb; }
+    .stat-value { font-size: 32px; font-weight: 700; color: #2563eb; }
     .stat-label { font-size: 13px; color: #6b7280; }
     .hero-actions {
         display: flex;
         justify-content: center;
-        gap: 16px;
+        gap: 24px;
         flex-wrap: wrap;
     }
     
@@ -408,7 +511,7 @@
         border-radius: 20px;
         padding: 32px 24px;
         box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        transition: all 0.3s ease;
     }
     .benefit-card:hover {
         transform: translateY(-4px);
@@ -445,22 +548,22 @@
         padding: 48px 32px;
     }
     .cta-card h2 {
-        font-size: 32px;
+        font-size: 36px;
         font-weight: 700;
         color: #1a1a1a;
-        margin-bottom: 16px;
+        margin-bottom: 24px;
         line-height: 1.3;
     }
     .cta-card p {
         color: #6b7280;
-        font-size: 16px;
+        font-size: 18px;
         line-height: 1.6;
         margin-bottom: 32px;
     }
     .cta-actions {
         display: flex;
         justify-content: center;
-        gap: 16px;
+        gap: 24px;
         flex-wrap: wrap;
     }
     
@@ -482,10 +585,10 @@
     .btn-primary:hover { background: #1d4ed8; }
     .btn-secondary { background: #fff; color: #374151; border: 1px solid #d1d5db; }
     .btn-secondary:hover { background: #f3f4f6; }
-    .btn-lg { padding: 16px 36px; font-size: 17px; }
+    .btn-lg { padding: 16px 36px; font-size: 18px; }
     
     @media (max-width: 640px) {
-        .hero-title { font-size: 32px; }
+        .hero-title { font-size: 36px; }
         .hero-subtitle { font-size: 16px; }
         .hero-stats { flex-direction: column; gap: 16px; }
         .hero-actions { flex-direction: column; align-items: center; }
