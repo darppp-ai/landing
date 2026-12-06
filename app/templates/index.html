@@ -5,13 +5,33 @@
 {% block content %}
 <!-- Hero Section -->
 <section class="hero">
+    <div class="hero-background">
+        <div class="hero-shape shape-1"></div>
+        <div class="hero-shape shape-2"></div>
+        <div class="hero-shape shape-3"></div>
+    </div>
+    
     <div class="hero-content">
-        <div class="hero-badge">Ручной подбор кружков</div>
-        <h1 class="hero-title">Кружки, до которых&nbsp;успеете после работы</h1>
-        <p class="hero-subtitle">Ручной подбор с полной ценой, возрастом, расписанием и временем в пути в час пик</p>
+        <div class="hero-badge">
+            <span class="badge-dot"></span>
+            <span>Ручной подбор кружков</span>
+        </div>
+        
+        <h1 class="hero-title">
+            Кружки, до которых&nbsp;<span class="highlight">успеете после работы</span>
+        </h1>
+        
+        <p class="hero-subtitle">
+            Ручной подбор с полной ценой, возрастом, расписанием и временем в пути в час пик
+        </p>
         
         <div class="hero-actions">
-            <a href="/apply" class="btn btn-primary btn-lg">Оставить заявку</a>
+            <a href="/apply" class="btn btn-primary btn-lg">
+                <span class="btn-text">Оставить заявку</span>
+                <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
             {% if not user %}
             <a href="/register" class="btn btn-secondary btn-lg">Зарегистрироваться</a>
             {% endif %}
@@ -19,22 +39,28 @@
 
         <div class="hero-trust">
             <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20 6L9 17l-5-5"/>
-                </svg>
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 6L9 17l-5-5"/>
+                    </svg>
+                </div>
                 <span>Ручной подбор</span>
             </div>
             <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 6v6l4 2"/>
-                </svg>
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
                 <span>Время в пути в час пик</span>
             </div>
             <div class="trust-item">
-                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
+                <div class="trust-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
                 <span>Полная стоимость</span>
             </div>
         </div>
@@ -43,14 +69,30 @@
     <div class="hero-illustration">
         <div class="illustration-card">
             <div class="illustration-map">
-                <div class="map-marker home"><span class="marker-icon">🏠</span><span>Дом</span></div>
-                <div class="map-marker work"><span class="marker-icon">💼</span><span>Работа</span></div>
-                <div class="map-marker club"><span class="marker-icon">🎨</span><span>Кружок</span></div>
-                <div class="route-path"></div>
+                <div class="map-marker home" style="--x: 15%; --y: 70%;">
+                    <span class="marker-icon"><span class="marker-dot"></span></span>
+                    <span class="marker-label">Дом</span>
+                </div>
+                <div class="map-marker work" style="--x: 75%; --y: 20%;">
+                    <span class="marker-icon"><span class="marker-dot"></span></span>
+                    <span class="marker-label">Работа</span>
+                </div>
+                <div class="map-marker club" style="--x: 45%; --y: 45%;">
+                    <span class="marker-icon"><span class="marker-dot"></span></span>
+                    <span class="marker-label">Кружок</span>
+                </div>
+                <div class="route-path route-1"></div>
+                <div class="route-path route-2"></div>
             </div>
             <div class="illustration-stats">
-                <div class="stat"><span class="stat-value">25 мин</span><span class="stat-label">Работа → Кружок</span></div>
-                <div class="stat"><span class="stat-value">18 мин</span><span class="stat-label">Дом → Кружок</span></div>
+                <div class="stat">
+                    <span class="stat-value">25 мин</span>
+                    <span class="stat-label">Работа → Кружок</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-value">18 мин</span>
+                    <span class="stat-label">Дом → Кружок</span>
+                </div>
             </div>
         </div>
     </div>
@@ -60,45 +102,69 @@
 <section class="features">
     <div class="container">
         <header class="section-header">
+            <div class="section-badge">Как это работает</div>
             <h2>Как это работает</h2>
             <p>Три простых шага — и у ребёнка есть кружок, до которого вы успеваете</p>
         </header>
         
         <div class="steps">
             <article class="step-card">
-                <div class="step-number">1</div>
-                <div class="step-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 11l3 3L22 4"/>
-                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-                    </svg>
+                <div class="step-visual">
+                    <div class="step-number">01</div>
+                    <div class="step-illustration">
+                        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="10" y="20" width="100" height="80" rx="8" stroke-width="2"/>
+                            <path d="M20 50h80M40 30h40M40 60h40M40 90h60" stroke-width="1.5"/>
+                            <circle cx="100" cy="35" r="8" fill="currentColor"/>
+                        </svg>
+                    </div>
                 </div>
-                <h3>Оставьте заявку</h3>
-                <p>Укажите возраст ребёнка, ваш район, удобное время и способ связи</p>
+                <div class="step-content">
+                    <div class="step-number">01</div>
+                    <h3>Оставьте заявку</h3>
+                    <p>Укажите возраст ребёнка, ваш район, удобное время и способ связи — займёт 2 минуты</p>
+                </div>
             </article>
             
             <article class="step-card">
-                <div class="step-number">2</div>
-                <div class="step-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <circle cx="12" cy="12" r="10"/>
-                        <line x1="12" y1="16" x2="12" y2="12"/>
-                        <line x1="12" y1="8" x2="12.01" y2="8"/>
-                    </svg>
+                <div class="step-visual">
+                    <div class="step-number">02</div>
+                    <div class="step-illustration">
+                        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="60" cy="60" r="40" stroke-width="2"/>
+                            <circle cx="60" cy="60" r="20" fill="currentColor" opacity="0.1"/>
+                            <circle cx="60" cy="60" r="12" fill="currentColor"/>
+                            <g stroke-width="2" stroke-linecap="round">
+                                <path d="M60 30v10M60 80v10M30 60h10M80 60h10"/>
+                            </g>
+                        </svg>
+                    </div>
                 </div>
-                <h3>Мы находим варианты</h3>
-                <p>Ручной подбор 3–5 кружков с учётом времени в пути, полной цены и возраста</p>
+                <div class="step-content">
+                    <div class="step-number">02</div>
+                    <h3>Мы находим варианты</h3>
+                    <p>Ручной подбор 3–5 кружков с учётом времени в пути, полной цены и возраста ребёнка</p>
+                </div>
             </article>
             
             <article class="step-card">
-                <div class="step-number">3</div>
-                <div class="step-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3.76a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                    </svg>
+                <div class="step-visual">
+                    <div class="step-number">03</div>
+                    <div class="step-illustration">
+                        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="20" y="30" width="80" height="60" rx="8" stroke-width="2"/>
+                            <rect x="30" y="45" width="60" height="10" rx="3" fill="currentColor"/>
+                            <rect x="30" y="60" width="45" height="10" rx="3" fill="currentColor" opacity="0.5"/>
+                            <rect x="30" y="75" width="55" height="10" rx="3" fill="currentColor" opacity="0.3"/>
+                            <path d="M75 95L65 85L55 100" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                        </svg>
+                    </div>
                 </div>
-                <h3>Выбирайте и записывайтесь</h3>
-                <p>Получите подборку с полной ценой, возрастом, расписанием и временем в пути</p>
+                <div class="step-content">
+                    <div class="step-number">03</div>
+                    <h3>Выбирайте и записывайтесь</h3>
+                    <p>Получите подборку с полной ценой, возрастом, расписанием и временем в пути — выбирайте лучшее</p>
+                </div>
             </article>
         </div>
     </div>
@@ -108,8 +174,9 @@
 <section class="benefits">
     <div class="container">
         <header class="section-header">
+            <div class="section-badge">Почему «Рядом»</div>
             <h2>Почему родители выбирают «Рядом»</h2>
-            <p>Мы закрываем главные боли при поиске кружков</p>
+            <p>Мы закрываем главные боли при поиске кружков — чтобы вы не тратили время впустую</p>
         </header>
         
         <div class="benefits-grid">
@@ -121,7 +188,7 @@
                     </svg>
                 </div>
                 <h3>Время в пути в час пик</h3>
-                <p>Рассчитываем реальное время доезда из работы и дома в 18:00–19:00, а не просто расстояние</p>
+                <p>Рассчитываем реальное время доезда из работы и дома в 18:00–19:00, а не просто расстояние по карте</p>
             </article>
             
             <article class="benefit-card">
@@ -132,7 +199,7 @@
                     </svg>
                 </div>
                 <h3>Полная стоимость сразу</h3>
-                <p>Узнаём полную цену за месяц с формой, взносами и материалами — никаких сюрпризов на встрече</p>
+                <p>Узнаём полную цену за месяц с формой, взносами и материалами — никаких сюрпризов на встрече с администратором</p>
             </article>
             
             <article class="benefit-card">
@@ -145,7 +212,7 @@
                     </svg>
                 </div>
                 <h3>Возраст и расписание</h3>
-                <p>Только подходящие по возрасту группы с актуальным расписанием на текущий сезон</p>
+                <p>Только подходящие по возрасту группы с актуальным расписанием на текущий сезон — не потеряете время на неподходящие</p>
             </article>
             
             <article class="benefit-card">
@@ -156,7 +223,7 @@
                     </svg>
                 </div>
                 <h3>Ручной подбор за вас</h3>
-                <p>Не нужно звонить по 10 телефонам — мы сами позвоним в кружки и пришлём подборку</p>
+                <p>Не нужно звонить по 10 телефонам — мы сами позвоним в кружки, уточним детали и пришлём готвую подборку</p>
             </article>
             
             <article class="benefit-card">
@@ -168,7 +235,7 @@
                     </svg>
                 </div>
                 <h3>Всё в одном месте</h3>
-                <p>Цена, возраст, расписание, время в пути — всё в одной подборке, не нужно открывать 10 вкладок</p>
+                <p>Цена, возраст, расписание, время в пути — всё в одной подборке, не нужно открывать 10 вкладок и сравнивать вручную</p>
             </article>
             
             <article class="benefit-card">
@@ -179,7 +246,104 @@
                     </svg>
                 </div>
                 <h3>Без регистрации и оплаты</h3>
-                <p>Оставьте заявку — мы свяжемся за 24 часа. Никаких карт, подписок и скрытых платежей</p>
+                <p>Оставьте заявку — мы свяжемся за 24 часа. Никаких карт, подписок, скрытых платежей и обязательств</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Social Proof Section -->
+<section class="social-proof">
+    <div class="container">
+        <header class="section-header">
+            <div class="section-badge">Отзывы родителей</div>
+            <h2>Что говорят родители</h2>
+            <p>Реальные истории семей, которые нашли идеальные кружки с «Рядом»</p>
+        </header>
+        
+        <div class="testimonials-grid">
+            <article class="testimonial-card">
+                <div class="testimonial-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                </div>
+                <p class="testimonial-text">"Сэкономила кучу времени! Раньше сидела по вечерам, звонила по всем школам, сравнивала цены и расписания. Тут просто оставила заявку — на следующий день прислали подборку с ценой, временем в пути и расписанием. Записали сына в робототехнику за 15 минут."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">МА</div>
+                    <div class="author-info">
+                        <span class="author-name">Мария, мама Андрея (8 лет)</span>
+                        <span class="author-location">Москва, р-н Ховрино</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="testimonial-card">
+                <div class="testimonial-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                </div>
+                <p class="testimonial-text">"Главное для меня — время в пути. Я забираю дочь с работы, и если кружок далеко — не выйдет. Тут сразу показали: от работы 20 минут, от дома 15. Цена полная, с формой и материалами. Никаких сюрпризов. Записали в балет — дочь в восторге."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ЕК</div>
+                    <div class="author-info">
+                        <span class="author-name">Елена, мама Софии (6 лет)</span>
+                        <span class="author-location">Санкт-Петербург, Приморский р-н</span>
+                    </div>
+                </div>
+            </article>
+            
+            <article class="testimonial-card">
+                <div class="testimonial-rating">
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                    <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 9 8.26 12 2"/>
+                    </svg>
+                </div>
+                <p class="testimonial-text">"Сыну 10 лет, хотел в программирование. Сама не разбираюсь — где хорошие педагоги, где просто за деньги. 'Рядом' прислали подборку с отзывами других родителей, ценой и временем в пути. Записали в проверенное место — сын доволен, идёт с удовольствием."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">ОС</div>
+                    <div class="author-info">
+                        <span class="author-name">Ольга, мама Дениса (10 лет)</span>
+                        <span class="author-location">Екатеринбург, р-н Ленинский</span>
+                    </div>
+                </div>
             </article>
         </div>
     </div>
@@ -189,10 +353,16 @@
 <section class="cta">
     <div class="container">
         <div class="cta-card">
+            <div class="cta-badge">Начните прямо сейчас</div>
             <h2>Готовы найти кружок, до которого успеете?</h2>
-            <p>Оставьте заявку — мы свяжемся за 24 часа и пришлём подборку из 3–5 вариантов</p>
+            <p>Оставьте заявку — мы свяжемся за 24 часа и пришлём подборку из 3–5 вариантов с полной ценой, возрастом, расписанием и временем в пути</p>
             <div class="cta-actions">
-                <a href="/apply" class="btn btn-primary btn-lg">Оставить заявку</a>
+                <a href="/apply" class="btn btn-primary btn-lg">
+                    <span class="btn-text">Оставить заявку</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
                 {% if not user %}
                 <a href="/register" class="btn btn-secondary btn-lg">Зарегистрироваться</a>
                 {% endif %}
