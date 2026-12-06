@@ -36,6 +36,58 @@
             </tbody>
         </table>
     </div>
+
+    <!-- Пагинация -->
+    {% if pagination %}
+    <nav class="pagination" style="display:flex; justify-content:center; align-items:center; gap:8px; margin-top:24px; flex-wrap:wrap;">
+        {% if pagination.has_prev %}
+        <a href="{{ request.url_for('my_applications') }}?page={{ pagination.page - 1 }}"
+           class="btn btn-secondary" style="padding:8px 16px; font-size:14px;">← Предыдущая</a>
+        {% else %}
+        <span class="btn btn-secondary" style="padding:8px 16px; font-size:14px; opacity:0.5; cursor:not-allowed;">← Предыдущая</span>
+        {% endif %}
+
+        {% set start_page = [1, pagination.page - 2]|max %}
+        {% set end_page = [pagination.total_pages, pagination.page + 2]|min %}
+        
+        {% if start_page > 1 %}
+        <a href="{{ request.url_for('my_applications') }}?page=1"
+           class="btn btn-secondary" style="padding:8px 12px; font-size:14px;">1</a>
+        {% if start_page > 2 %}
+        <span style="padding:8px 4px; color:#6b7280;">…</span>
+        {% endif %}
+        {% endif %}
+
+        {% for p in range(start_page, end_page + 1) %}
+        {% if p == pagination.page %}
+        <span class="btn" style="padding:8px 12px; font-size:14px; background:#2563eb; color:white;">{{ p }}</span>
+        {% else %}
+        <a href="{{ request.url_for('my_applications') }}?page={{ p }}"
+           class="btn btn-secondary" style="padding:8px 12px; font-size:14px;">{{ p }}</a>
+        {% endif %}
+        {% endfor %}
+
+        {% if end_page < pagination.total_pages %}
+        {% if end_page < pagination.total_pages - 1 %}
+        <span style="padding:8px 4px; color:#6b7280;">…</span>
+        {% endif %}
+        <a href="{{ request.url_for('my_applications') }}?page={{ pagination.total_pages }}"
+           class="btn btn-secondary" style="padding:8px 12px; font-size:14px;">{{ pagination.total_pages }}</a>
+        {% endif %}
+
+        {% if pagination.has_next %}
+        <a href="{{ request.url_for('my_applications') }}?page={{ pagination.page + 1 }}"
+           class="btn btn-secondary" style="padding:8px 16px; font-size:14px;">Следующая →</a>
+        {% else %}
+        <span class="btn btn-secondary" style="padding:8px 16px; font-size:14px; opacity:0.5; cursor:not-allowed;">Следующая →</span>
+        {% endif %}
+    </nav>
+    
+    <p class="muted" style="text-align:center; margin-top:12px; font-size:13px;">
+        Страница {{ pagination.page }} из {{ pagination.total_pages }} · Всего заявок: {{ pagination.total_items }}
+    </p>
+    {% endif %}
+
     {% else %}
     <div style="text-align:center; padding:40px; color:#6b7280;">
         <p style="font-size:16px; margin-bottom:8px;">У вас пока нет заявок</p>

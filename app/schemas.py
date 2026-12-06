@@ -1,7 +1,9 @@
 """Pydantic-схемы для валидации данных (аналог Zod на Python)."""
 from datetime import datetime
-from typing import Literal, Optional
+from typing import Generic, Literal, Optional, TypeVar
 from pydantic import BaseModel, Field, field_validator, ConfigDict
+
+T = TypeVar("T")
 
 
 class ApplicationCreate(BaseModel):
@@ -35,6 +37,25 @@ class ApplicationRead(ApplicationCreate):
     owner_id: Optional[int] = None
 
     model_config = ConfigDict(from_attributes=True)
+
+
+# === Пагинация ===
+
+class PaginatedResponse(BaseModel, Generic[T]):
+    """Обёртка для пагинированного ответа."""
+    items: list[T]
+    page: int = Field(..., ge=1, description="Текущая страница (1-based)")
+    page_size: int = Field(..., ge=1, description="Размер страницы")
+    total_items: int = Field(..., ge=0, description="Общее число элементов")
+    total_pages: int = Field(..., ge=0, description="Общее число страниц")
+
+    @property
+    def has_prev(self) -> bool:
+        return self.page > 1
+
+    @property
+    def has_next(self) -> bool:
+        return self.page < self.total_pages
 
 
 # === User схемы ===

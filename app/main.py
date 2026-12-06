@@ -1,15 +1,19 @@
-"""Главное приложение FastAPI для лендинга «Рядом» v1+v2."""
+"""Главное приложение FastAPI для лендинга «Рядом» v1+v2+v3."""
 from contextlib import asynccontextmanager
-from fastapi import FastAPI, Request, Form, Depends, HTTPException, status, Response
+from fastapi import FastAPI, Request, Form, Depends, HTTPException, status, Response, Query
 from fastapi.responses import HTMLResponse, RedirectResponse, JSONResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from pathlib import Path
 from pydantic import ValidationError
+from math import ceil
 
 from app.database import init_db, get_db
 from app.models import Application, User
-from app.schemas import ApplicationCreate, ApplicationRead, UserRead
+from app.schemas import (
+    ApplicationCreate, ApplicationRead, UserRead,
+    PaginatedResponse,
+)
 from app.auth import (
     get_current_user, require_auth, require_parent, require_staff,
     authenticate_user, login_user, logout_user,
@@ -19,6 +23,9 @@ from app.auth import (
 BASE_DIR = Path(__file__).resolve().parent.parent
 TEMPLATES_DIR = BASE_DIR / "app" / "templates"
 templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+# Константа размера страницы для пагинации
+PAGE_SIZE = 10
 
 
 @asynccontextmanager
@@ -52,7 +59,7 @@ async def lifespan(app: FastAPI):
     yield
 
 
-app = FastAPI(title="Рядом — Лендинг v2", lifespan=lifespan)
+app = FastAPI(title="Рядом — Лендинг v3", lifespan=lifespan)
 
 
 # === Страницы (публичные) ===
@@ -272,20 +279,60 @@ async def register(
     return response
 
 
+# === Вспомогательная функция для пагинации ===
+
+def get_pagination_data(query, page: int, page_size: int = PAGE_SIZE):
+    """
+    Возвращает данные для пагинации: элементы текущей страницы и метаданные.
+    
+    Args:
+        query: SQLAlchemy query объект
+        page: Номер страницы (1-based)
+        page_size: Размер страницы
+    
+    Returns:
+        tuple: (items, total_items, total_pages, current_page)
+    """
+    total_items = query.count()
+    total_pages = max(1, ceil(total_items / page_size)) if total_items > 0 else 1
+    
+    # Нормализуем номер страницы
+    current_page = max(1, min(page, total_pages))
+    
+    offset = (current_page - 1) * page_size
+    items = query.offset(offset).limit(page_size).all()
+    
+    return items, total_items, total_pages, current_page
+
+
 # === Защищённые эндпоинты (RBAC) ===
 
 @app.get("/my-applications", response_class=HTMLResponse)
 async def my_applications(
     request: Request,
+    page: int = Query(1, ge=1, description="Номер страницы"),
     user: User = Depends(require_parent),  # требует роль parent
     db: Session = Depends(get_db),
 ):
-    """Список своих заявок (только для родителей)."""
-
-    apps = db.query(Application).filter(Application.owner_id == user.id).order_by(Application.created_at.desc()).all()
+    """Список своих заявок с пагинацией (только для родителей)."""
+    query = db.query(Application).filter(Application.owner_id == user.id).order_by(Application.created_at.desc())
+    applications, total_items, total_pages, current_page = get_pagination_data(query, page)
+    
     return templates.TemplateResponse(
         "my_applications.html",
-        {"request": request, "user": user, "applications": apps},
+        {
+            "request": request,
+            "user": user,
+            "applications": applications,
+            "pagination": {
+                "page": current_page,
+                "page_size": PAGE_SIZE,
+                "total_items": total_items,
+                "total_pages": total_pages,
+                "has_prev": current_page > 1,
+                "has_next": current_page < total_pages,
+            },
+        },
     )
 
 
@@ -293,10 +340,13 @@ async def my_applications(
 async def admin_applications(
     user: User = Depends(require_staff),  # требует роль staff
     db: Session = Depends(get_db),
+    page: int = Query(1, ge=1, description="Номер страницы"),
 ):
-    """Список всех заявок (только для сотрудников)."""
-    apps = db.query(Application).order_by(Application.created_at.desc()).all()
-    return [
+    """Список всех заявок с пагинацией (только для сотрудников). Возвращает JSON с метаданными."""
+    query = db.query(Application).order_by(Application.created_at.desc())
+    applications, total_items, total_pages, current_page = get_pagination_data(query, page)
+    
+    items = [
         ApplicationRead(
             id=a.id,
             created_at=a.created_at.isoformat(),
@@ -306,9 +356,19 @@ async def admin_applications(
             contact_method=a.contact_method,
             contact_value=a.contact_value,
             owner_id=a.owner_id,
-        ).model_dump()
-        for a in apps
+        )
+        for a in applications
     ]
+    
+    response = PaginatedResponse[ApplicationRead](
+        items=items,
+        page=current_page,
+        page_size=PAGE_SIZE,
+        total_items=total_items,
+        total_pages=total_pages,
+    )
+    
+    return response.model_dump()
 
 
 # === Health check ===

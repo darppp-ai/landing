@@ -55,6 +55,10 @@
 13. `feat: seed test accounts (parent, staff) via Better Auth` (v2)
 14. `fix: preserve v1 anonymous submission (owner_id=NULL) + authenticated submission (owner_id=user.id)` (v2)
 15. `test: smoke test all v1+v2 scenarios pass` (v2)
+16. `feat: add pagination to /admin/applications and /my-applications` (v3)
+17. `feat: add pagination controls to admin_applications.html and my_applications.html` (v3)
+18. `fix: validate page parameter, handle edge cases` (v3)
+19. `test: smoke test all v1+v2+v3 scenarios pass` (v3)
 
 ---
 
@@ -74,3 +78,13 @@
 - [ ] Авторизованная отправка заявки → `owner_id = current_user.id`
 - [ ] Нет хранения паролей в открытом виде, нет своего механизма сессий/токенов
 - [ ] Нет статусов заявок, воронки, карточки родителя (это v3)
+
+## 4. Критерии приёмки версии 3 (Definition of Done v3)
+
+- [ ] Эндпоинт `/admin/applications?page=N` возвращает по 10 заявок на страницу (JSON с метаданными пагинации)
+- [ ] Эндпоинт `/my-applications?page=N` возвращает по 10 заявок на страницу (HTML с пагинацией)
+- [ ] Шаблон `admin_applications.html` показывает навигацию: «Предыдущая», номера страниц, «Следующая»
+- [ ] Шаблон `my_applications.html` показывает навигацию: «Предыдущая», номера страниц, «Следующая»
+- [ ] Параметр `page` валидируется: только целые ≥ 1, при превышении total_pages — показывается последняя страница
+- [ ] Все сценарии v1+v2 продолжают работать
+- [ ] Обновлён ADR.md с записью ADR-008 о пагинации
