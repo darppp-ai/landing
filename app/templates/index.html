@@ -3,13 +3,202 @@
 {% block title %}Рядом — кружки, до которых успеете после работы{% endblock %}
 
 {% block content %}
-<div class="card">
-    <h1>Кружки, до которых успеете после работы</h1>
-    <p class="lead">Ручной подбор с полной ценой, возрастом, расписанием и временем в пути в час пик</p>
-    <a href="/apply" class="btn" style="width: 100%; text-align: center;">Оставить заявку</a>
-</div>
-<div class="footer">
-    <p>Для родителей 28–42 лет из городов 500к+. Дети 4–12 лет.</p>
-    <p>Без регистрации и оплаты на сайте. Мы сами найдём варианты и пришлём подборку.</p>
-</div>
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">Ручной подбор кружков</div>
+        <h1 class="hero-title">Кружки, до которых&nbsp;успеете после работы</h1>
+        <p class="hero-subtitle">Ручной подбор с полной ценой, возрастом, расписанием и временем в пути в час пик</p>
+        
+        <div class="hero-actions">
+            <a href="/apply" class="btn btn-primary btn-lg">Оставить заявку</a>
+            {% if not user %}
+            <a href="/register" class="btn btn-secondary btn-lg">Зарегистрироваться</a>
+            {% endif %}
+        </div>
+
+        <div class="hero-trust">
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 6L9 17l-5-5"/>
+                </svg>
+                <span>Ручной подбор</span>
+            </div>
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 6v6l4 2"/>
+                </svg>
+                <span>Время в пути в час пик</span>
+            </div>
+            <div class="trust-item">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <span>Полная стоимость</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="hero-illustration">
+        <div class="illustration-card">
+            <div class="illustration-map">
+                <div class="map-marker home"><span class="marker-icon">🏠</span><span>Дом</span></div>
+                <div class="map-marker work"><span class="marker-icon">💼</span><span>Работа</span></div>
+                <div class="map-marker club"><span class="marker-icon">🎨</span><span>Кружок</span></div>
+                <div class="route-path"></div>
+            </div>
+            <div class="illustration-stats">
+                <div class="stat"><span class="stat-value">25 мин</span><span class="stat-label">Работа → Кружок</span></div>
+                <div class="stat"><span class="stat-value">18 мин</span><span class="stat-label">Дом → Кружок</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features">
+    <div class="container">
+        <header class="section-header">
+            <h2>Как это работает</h2>
+            <p>Три простых шага — и у ребёнка есть кружок, до которого вы успеваете</p>
+        </header>
+        
+        <div class="steps">
+            <article class="step-card">
+                <div class="step-number">1</div>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4"/>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                    </svg>
+                </div>
+                <h3>Оставьте заявку</h3>
+                <p>Укажите возраст ребёнка, ваш район, удобное время и способ связи</p>
+            </article>
+            
+            <article class="step-card">
+                <div class="step-number">2</div>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="16" x2="12" y2="12"/>
+                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    </svg>
+                </div>
+                <h3>Мы находим варианты</h3>
+                <p>Ручной подбор 3–5 кружков с учётом времени в пути, полной цены и возраста</p>
+            </article>
+            
+            <article class="step-card">
+                <div class="step-number">3</div>
+                <div class="step-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3.76a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                </div>
+                <h3>Выбирайте и записывайтесь</h3>
+                <p>Получите подборку с полной ценой, возрастом, расписанием и временем в пути</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits">
+    <div class="container">
+        <header class="section-header">
+            <h2>Почему родители выбирают «Рядом»</h2>
+            <p>Мы закрываем главные боли при поиске кружков</p>
+        </header>
+        
+        <div class="benefits-grid">
+            <article class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3>Время в пути в час пик</h3>
+                <p>Рассчитываем реальное время доезда из работы и дома в 18:00–19:00, а не просто расстояние</p>
+            </article>
+            
+            <article class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="1" x2="12" y2="23"/>
+                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <h3>Полная стоимость сразу</h3>
+                <p>Узнаём полную цену за месяц с формой, взносами и материалами — никаких сюрпризов на встрече</p>
+            </article>
+            
+            <article class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <h3>Возраст и расписание</h3>
+                <p>Только подходящие по возрасту группы с актуальным расписанием на текущий сезон</p>
+            </article>
+            
+            <article class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                </div>
+                <h3>Ручной подбор за вас</h3>
+                <p>Не нужно звонить по 10 телефонам — мы сами позвоним в кружки и пришлём подборку</p>
+            </article>
+            
+            <article class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="3" width="20" height="14" rx="2"/>
+                        <path d="M8 21h16"/>
+                        <path d="M12 17v4"/>
+                    </svg>
+                </div>
+                <h3>Всё в одном месте</h3>
+                <p>Цена, возраст, расписание, время в пути — всё в одной подборке, не нужно открывать 10 вкладок</p>
+            </article>
+            
+            <article class="benefit-card">
+                <div class="benefit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <h3>Без регистрации и оплаты</h3>
+                <p>Оставьте заявку — мы свяжемся за 24 часа. Никаких карт, подписок и скрытых платежей</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta">
+    <div class="container">
+        <div class="cta-card">
+            <h2>Готовы найти кружок, до которого успеете?</h2>
+            <p>Оставьте заявку — мы свяжемся за 24 часа и пришлём подборку из 3–5 вариантов</p>
+            <div class="cta-actions">
+                <a href="/apply" class="btn btn-primary btn-lg">Оставить заявку</a>
+                {% if not user %}
+                <a href="/register" class="btn btn-secondary btn-lg">Зарегистрироваться</a>
+                {% endif %}
+            </div>
+            <p class="cta-note">Без регистрации и оплаты на сайте. Для родителей 28–42 лет из городов 500к+. Дети 4–12 лет.</p>
+        </div>
+    </div>
+</section>
 {% endblock %}
