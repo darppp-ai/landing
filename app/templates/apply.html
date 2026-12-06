@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Заявка на подбор — Рядом{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Оставить заявку на подбор</h2>
+    <p class="muted" style="text-align:center; margin-bottom:24px;">
+        Мы найдём 3–5 вариантов, уточним полную стоимость и время в пути в час пик, пришлём подборку.
+    </p>
+
+    {% if error %}
+    <div class="error-msg">{{ error }}</div>
+    {% endif %}
+
+    <form id="apply-form" method="post" action="/apply" novalidate>
+        <div class="form-group">
+            <label for="child_age">Возраст ребёнка <span style="color:#dc2626">*</span></label>
+            <input type="number" id="child_age" name="child_age" min="4" max="12"
+                   value="{{ form_data.child_age if form_data else '' }}" required placeholder="Например, 7">
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="district_or_school">Район или школа <span style="color:#dc2626">*</span></label>
+            <input type="text" id="district_or_school" name="district_or_school"
+                   value="{{ form_data.district_or_school if form_data else '' }}"
+                   required placeholder="Например, р-н Советский, школа №12" maxlength="255">
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="preferred_time">Удобное время <span style="color:#dc2626">*</span></label>
+            <input type="text" id="preferred_time" name="preferred_time"
+                   value="{{ form_data.preferred_time if form_data else '' }}"
+                   required placeholder="Например, пн/ср 18:00–19:30 или после 18:00" maxlength="255">
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="contact_method">Способ связи <span style="color:#dc2626">*</span></label>
+            <select id="contact_method" name="contact_method" required>
+                <option value="">— Выберите способ —</option>
+                <option value="phone" {% if form_data and form_data.contact_method == 'phone' %}selected{% endif %}>Телефон</option>
+                <option value="telegram" {% if form_data and form_data.contact_method == 'telegram' %}selected{% endif %}>Telegram</option>
+            </select>
+            <span class="error"></span>
+        </div>
+
+        <div class="form-group">
+            <label for="contact_value">Номер телефона или @username <span style="color:#dc2626">*</span></label>
+            <input type="text" id="contact_value" name="contact_value"
+                   value="{{ form_data.contact_value if form_data else '' }}"
+                   required placeholder="{% if form_data and form_data.contact_method == 'telegram' %}@username{% else %}+7 999 123 45 67{% endif %}" maxlength="255">
+            <span class="error"></span>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; margin-top: 8px;">Отправить заявку</button>
+    </form>
+</div>
+<div class="footer">
+    <a href="/" style="color:#2563eb; text-decoration:none;">← Назад на главную</a>
+</div>
+{% endblock %}
