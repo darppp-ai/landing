@@ -8,13 +8,6 @@
     <div class="hero-bg" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
         <div class="hero-container">
             <div class="hero-header">
-                <div class="logo-accent">
-                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2">
-                        <rect x="3" y="3" width="20" height="20" rx="4"/>
-                        <circle cx="9" cy="9" r="4"/>
-                        <circle cx="15" cy="15" r="4"/>
-                    </svg>
-                </div>
                 <div class="hero-nav">
                     {% if user %}
                         <a href="{% if user.role == 'parent' %}/my-applications{% else %}/admin/applications{% endif %}" class="nav-link">Мой кабинет</a>
