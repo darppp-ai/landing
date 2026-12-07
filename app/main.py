@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from pathlib import Path
 from pydantic import ValidationError
 from math import ceil
+import urllib.parse
 
 from app.database import init_db, get_db
 from app.models import Application, User
@@ -26,6 +27,19 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 # Константа размера страницы для пагинации
 PAGE_SIZE = 10
+
+
+async def parse_utf8_form(request: Request) -> dict:
+    """Парсит form-data с правильной UTF-8 кодировкой.
+
+    Starlette FormParser использует latin-1 для декодирования, что ломает кириллицу.
+    Эта функция читает тело запроса напрямую и парсит через urllib.parse с UTF-8.
+    """
+    body = await request.body()
+    # Парсим application/x-www-form-urlencoded с UTF-8
+    parsed = urllib.parse.parse_qs(body.decode('utf-8'), keep_blank_values=True)
+    # Преобразуем списки в одиночные значения (берём первый)
+    return {k: v[0] if v else '' for k, v in parsed.items()}
 
 
 @asynccontextmanager
@@ -79,24 +93,21 @@ async def apply_form(request: Request, user: User = Depends(get_current_user)):
 @app.post("/apply")
 async def submit_application(
     request: Request,
-    child_age: str = Form(default=""),
-    district_or_school: str = Form(default=""),
-    preferred_time: str = Form(default=""),
-    contact_method: str = Form(default=""),
-    contact_value: str = Form(default=""),
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user_opt),  # может быть None
 ):
     """Приём данных формы, валидация через Pydantic, сохранение в БД, редирект на /thanks.
-    Все поля формы опциональны в Form() — валидация полностью в Pydantic.
+    Парсинг формы через parse_utf8_form для корректной работы с кириллицей.
     Если пользователь авторизован — owner_id = user.id, иначе NULL.
     """
+    form_data_raw = await parse_utf8_form(request)
+    
     form_data = {
-        "child_age": child_age.strip(),
-        "district_or_school": district_or_school.strip(),
-        "preferred_time": preferred_time.strip(),
-        "contact_method": contact_method.strip(),
-        "contact_value": contact_value.strip(),
+        "child_age": form_data_raw.get("child_age", "").strip(),
+        "district_or_school": form_data_raw.get("district_or_school", "").strip(),
+        "preferred_time": form_data_raw.get("preferred_time", "").strip(),
+        "contact_method": form_data_raw.get("contact_method", "").strip(),
+        "contact_value": form_data_raw.get("contact_value", "").strip(),
     }
 
     try:
@@ -159,17 +170,20 @@ async def login_page(request: Request, user: User = Depends(get_current_user)):
 
 @app.post("/login")
 async def login(
+    request: Request,
     response: Response,
-    email: str = Form(...),
-    password: str = Form(...),
     db: Session = Depends(get_db),
 ):
     """Вход через Better Auth (email + пароль). Устанавливает cookie сессии."""
+    form_data_raw = await parse_utf8_form(request)
+    email = form_data_raw.get("email", "").strip()
+    password = form_data_raw.get("password", "").strip()
+
     user = db.query(User).filter(User.email == email).first()
     if not user or not user.is_active:
         return templates.TemplateResponse(
             "login.html",
-            {"request": Request(scope={"type": "http"}), "error": "Неверный email или пароль", "user": None},
+            {"request": request, "error": "Неверный email или пароль", "user": None},
             status_code=400,
         )
 
@@ -178,7 +192,7 @@ async def login(
     if not verify_password(password, user.hashed_password):
         return templates.TemplateResponse(
             "login.html",
-            {"request": Request(scope={"type": "http"}), "error": "Неверный email или пароль", "user": None},
+            {"request": request, "error": "Неверный email или пароль", "user": None},
             status_code=400,
         )
 
@@ -217,14 +231,17 @@ async def register_page(request: Request, user: User = Depends(get_current_user)
 
 @app.post("/register")
 async def register(
+    request: Request,
     response: Response,
-    email: str = Form(...),
-    password: str = Form(...),
-    password_confirm: str = Form(...),
-    role: str = Form(...),
     db: Session = Depends(get_db),
 ):
     """Регистрация нового пользователя."""
+    form_data_raw = await parse_utf8_form(request)
+    email = form_data_raw.get("email", "").strip()
+    password = form_data_raw.get("password", "").strip()
+    password_confirm = form_data_raw.get("password_confirm", "").strip()
+    role = form_data_raw.get("role", "").strip()
+    
     # Валидация
     errors = []
     
