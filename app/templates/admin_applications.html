@@ -26,7 +26,7 @@
                 {% for app in applications %}
                 <tr style="border-bottom:1px solid #f3f4f6;">
                     <td style="padding:12px;">{{ app.id }}</td>
-                    <td style="padding:12px;">{{ app.created_at[:10] }}</td>
+                    <td style="padding:12px;">{{ app.created_at.strftime('%Y-%m-%d') }}</td>
                     <td style="padding:12px;">{{ app.child_age }} лет</td>
                     <td style="padding:12px;">{{ app.district_or_school }}</td>
                     <td style="padding:12px;">{{ app.preferred_time }}</td>

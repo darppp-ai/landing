@@ -336,13 +336,42 @@ async def my_applications(
     )
 
 
-@app.get("/admin/applications", response_class=JSONResponse)
-async def admin_applications(
+@app.get("/admin/applications", response_class=HTMLResponse, name="admin_applications")
+async def admin_applications_html(
+    request: Request,
+    page: int = Query(1, ge=1, description="Номер страницы"),
+    user: User = Depends(require_staff),  # требует роль staff
+    db: Session = Depends(get_db),
+):
+    """HTML-страница со всеми заявками (для сотрудников)."""
+    query = db.query(Application).order_by(Application.created_at.desc())
+    applications, total_items, total_pages, current_page = get_pagination_data(query, page)
+    
+    return templates.TemplateResponse(
+        "admin_applications.html",
+        {
+            "request": request,
+            "user": user,
+            "applications": applications,
+            "pagination": {
+                "page": current_page,
+                "page_size": PAGE_SIZE,
+                "total_items": total_items,
+                "total_pages": total_pages,
+                "has_prev": current_page > 1,
+                "has_next": current_page < total_pages,
+            },
+        },
+    )
+
+
+@app.get("/admin/applications.json", response_class=JSONResponse)
+async def admin_applications_json(
     user: User = Depends(require_staff),  # требует роль staff
     db: Session = Depends(get_db),
     page: int = Query(1, ge=1, description="Номер страницы"),
 ):
-    """Список всех заявок с пагинацией (только для сотрудников). Возвращает JSON с метаданными."""
+    """JSON API со всеми заявками (для интеграций)."""
     query = db.query(Application).order_by(Application.created_at.desc())
     applications, total_items, total_pages, current_page = get_pagination_data(query, page)
     
